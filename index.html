@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- MOBILE SIDEBAR BACKDROP (only visible when the drawer is open on small screens) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">TaskFlow</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li data-filter="all" class="active"><span class="nav-icon">🏠</span> Dashboard</li>
+        <li data-filter="today"><span class="nav-icon">📅</span> Today</li>
+        <li data-filter="upcoming"><span class="nav-icon">🔭</span> Upcoming</li>
+        <li data-filter="analytics"><span class="nav-icon">📊</span> Analytics</li>
+      </ul>
+
+      <div class="nav-section-label">Categories</div>
+      <ul>
+        <li data-filter="category:Work"><span class="nav-icon">💼</span> Work</li>
+        <li data-filter="category:Personal"><span class="nav-icon">🎯</span> Personal</li>
+        <li data-filter="category:Learning"><span class="nav-icon">📚</span> Learning</li>
+        <li data-filter="category:Fitness"><span class="nav-icon">💪</span> Fitness</li>
+      </ul>
+
+      <div class="nav-section-label">Tags</div>
+      <ul class="tags-list">
+        <li data-filter="tag:urgent"><span class="tag-dot urgent"></span> urgent</li>
+        <li data-filter="tag:design"><span class="tag-dot design"></span> design</li>
+        <li data-filter="tag:study"><span class="tag-dot study"></span> study</li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <li id="settingsBtn"><span class="nav-icon">⚙️</span> Settings</li>
+      <li id="logoutBtn"><span class="nav-icon">🚪</span> Logout</li>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" title="Menu" aria-label="Toggle menu">☰</button>
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks..." autocomplete="off" />
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle">☀️</button>
+<div class="user-profile">
+          <div class="avatar" id="userAvatar">A</div>
+          <span id="userName">Ali</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD AREA -->
+    <section class="dashboard">
+
+      <div class="dashboard-header">
+        <div>
+          <h1 id="dashboardTitle">Today's Tasks</h1>
+          <p id="dashboardSub">Manage your habits, reminders and activities.</p>
+        </div>
+        <button class="btn-add" id="openModal">+ New Task</button>
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Total Tasks</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statInProgress">0</span>
+          <span class="stat-label">Today</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statCompleted">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+
+      <!-- KANBAN BOARD -->
+      <div class="kanban-board">
+
+        <div class="kanban-column" id="col-inprogress">
+          <div class="kanban-header">
+            <span class="kanban-dot inprogress"></span>
+            <h3>Today</h3>
+            <span class="kanban-count" id="count-inprogress">0</span>
+          </div>
+          <div class="kanban-tasks" id="tasks-inprogress"></div>
+        </div>
+
+        <div class="kanban-column" id="col-todo">
+          <div class="kanban-header">
+            <span class="kanban-dot todo"></span>
+            <h3>To Do</h3>
+            <span class="kanban-count" id="count-todo">0</span>
+          </div>
+          <div class="kanban-tasks" id="tasks-todo"></div>
+        </div>
+
+      </div>
+
+      <!-- LIST VIEW (a single flat list, shown for every filter except the Dashboard) -->
+      <div class="task-list-view" id="taskListView"></div>
+
+      <!-- ANALYTICS VIEW (shown instead of the board when the Analytics filter is active) -->
+      <div class="analytics-view" id="analyticsView"></div>
+
+    </section>
+  </main>
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Task</h2>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-wrap">
+          <input type="text" id="taskTitle" placeholder="Task title... (try typing 'today' or 'tomorrow')" autocomplete="off" />
+          <span class="date-preview" id="datePreview"></span>
+        </div>
+        <textarea id="taskDesc" placeholder="Description (optional)..."></textarea>
+        <div class="modal-row">
+          <select id="taskCategory">
+            <option value="Work">💼 Work</option>
+            <option value="Personal">🎯 Personal</option>
+            <option value="Learning">📚 Learning</option>
+            <option value="Fitness">💪 Fitness</option>
+          </select>
+          <select id="taskPriority">
+            <option value="low">🟢 Low</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+        </div>
+        <input type="date" id="taskDate" />
+        <div class="subtasks-section">
+          <div class="subtask-add-row">
+            <input type="text" id="subtaskInput" placeholder="Add a subtask..." autocomplete="off" />
+            <button type="button" id="addSubtaskBtn">+</button>
+          </div>
+          <ul id="subtaskList" class="subtask-modal-list"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-hint">Ctrl+Enter to save</span>
+        <button class="btn-cancel" id="closeModal2">Cancel</button>
+        <button class="btn-save" id="saveTask">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-overlay" id="settingsOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" id="closeSettings">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <label class="settings-label">Display name</label>
+        <div class="input-wrap">
+          <input type="text" id="settingsName" placeholder="Your name..." autocomplete="off" />
+        </div>
+
+        <label class="settings-label">Your data</label>
+        <div class="settings-actions">
+          <button type="button" class="settings-btn" id="exportBtn">⬇️ Export tasks</button>
+          <button type="button" class="settings-btn" id="importBtn">⬆️ Import tasks</button>
+        </div>
+        <!-- Hidden file picker used by the Import button -->
+        <input type="file" id="importInput" accept="application/json" hidden />
+
+        <label class="settings-label">Danger zone</label>
+        <div class="settings-actions">
+          <button type="button" class="settings-btn danger" id="clearAllBtn">🗑 Clear all tasks</button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="closeSettings2">Cancel</button>
+        <button class="btn-save" id="saveSettings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK DETAIL PANEL -->
+  <div class="detail-overlay" id="detailOverlay"></div>
+  <aside class="detail-panel" id="detailPanel">
+    <div class="detail-header">
+      <span class="detail-status-badge" id="detailStatusBadge"></span>
+      <button class="detail-close" id="detailClose">✕</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="detail-footer">
+      <button class="detail-edit-btn" id="detailEditBtn">✏️ Edit</button>
+      <button class="detail-delete-btn" id="detailDeleteBtn">🗑 Delete</button>
+    </div>
+  </aside>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# OS junk files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Node (in case you add a backend later)
+node_modules/
+.env

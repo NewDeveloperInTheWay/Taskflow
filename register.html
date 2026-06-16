@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Register</title>
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <span class="logo-icon">⚡</span>
+      <span>TaskFlow</span>
+    </div>
+
+    <h1 class="auth-title">Create an account</h1>
+    <p class="auth-sub">Start managing your tasks today.</p>
+
+    <div class="auth-error" id="authError"></div>
+    <div class="auth-success" id="authSuccess"></div>
+
+    <form class="auth-form" id="registerForm">
+      <div class="field-group">
+        <label for="regName">Full name</label>
+        <input type="text" id="regName" placeholder="Ali Hassan" autocomplete="name" />
+      </div>
+      <div class="field-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="field-group">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="Min. 6 characters" autocomplete="new-password" />
+      </div>
+      <div class="field-group">
+        <label for="regConfirm">Confirm password</label>
+        <input type="password" id="regConfirm" placeholder="••••••••" autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn-auth">Create account</button>
+    </form>
+
+    <p class="auth-link">Already have an account? <a href="login.html">Sign in</a></p>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
